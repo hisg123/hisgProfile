@@ -1,0 +1,63 @@
+.shell {
+  overflow: clip;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 8px;
+  left: 8px;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: #fff;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 3px solid #075e5a;
+  outline-offset: 3px;
+}
+
+footer :focus-visible {
+  outline-color: #fff;
+}
+
+[id] {
+  scroll-margin-top: 85px;
+}
+
+.eyebrow,
+.heading > span,
+.project-number,
+.competency-grid span,
+.project-top p,
+.tags li,
+.availability,
+.diagram-head,
+.diagram-domain h4,
+.diagram-node small {
+  font-size: 12px;
+}
+
+.stack > .heading {
+  display: flex;
+  border: 0;
+}
+
+footer {
+  background: #a63d2b;
+}
+
+footer small {
+  color: #fffaf2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

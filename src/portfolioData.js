@@ -1,6 +1,32 @@
 export const portfolio = {
   ko: {
-    navigation: { profile: '소개', projects: '프로젝트', contact: '연락처' },
+    navigation: { profile: '소개', expertise: '핵심 역량', projects: '프로젝트', contact: '연락처' },
+    profileTitle: '소개',
+    profileText: '전사 포털과 제조·품질 시스템의 개발과 운영을 담당합니다. 레거시 업무 시스템을 웹으로 전환하고, 글로벌 법인과 외부 시스템을 연결해 왔습니다.',
+    facts: [['직무', 'Backend Engineer · Application Owner'], ['경력', 'Amkor Technology Korea · 2021.08 - 현재'], ['주요 분야', '전사 포털 · 제조·품질 시스템 · 시스템 연계']],
+    competenciesTitle: '핵심 역량',
+    competencies: [
+      ['Application Ownership', '요구사항 분석부터 설계, 개발, 배포 및 운영까지 담당합니다.'],
+      ['Integration Engineering', 'REST API와 SOAP을 활용해 전사 시스템과 해외 법인을 연결합니다.'],
+      ['Secure Delivery', '인증과 보안을 개선하고 CI/CD 및 정적 분석 체계를 적용합니다.']
+    ],
+    workTitle: '발표 및 교육',
+    work: ['React/Spring 소개 · 사내 개발자 포럼 (2022)', 'Python 기초 및 사무자동화 교육 · 사내 강사 (2021)'],
+    credentialsTitle: '학력 및 자격',
+    credentials: [
+      ['학력', '인천대학교 임베디드 시스템 소프트웨어공학과 학사'],
+      ['교육', '성균관대학교 MS Azure ML & AI 서비스 활용 과정 (2026)'],
+      ['자격', 'SQLD (2025)'],
+      ['수상', '특별공로상(안전관리) · 앰코테크놀로지코리아 (2024)']
+    ],
+    stackTitle: '기술 스택',
+    stack: [
+      ['Backend', 'Java · Spring · Spring Data JPA · Python · Flask · FastAPI'],
+      ['Frontend', 'React · ExtJS'],
+      ['Data & Integration', 'MSSQL · MySQL · REST API · SOAP · MES · WMS'],
+      ['Security & Delivery', 'SAML · CodeQL · GitHub Enterprise · GitHub Actions'],
+      ['AI & Automation', 'Azure AI Foundry · OCR · Python · Copilot']
+    ],
     eyebrow: 'BACKEND ENGINEER · APPLICATION OWNER',
     role: '제조·품질 업무의 흐름을 안정적인 백엔드 시스템으로 연결합니다.',
     intro: 'Java/Spring 기반 전사 포털과 제조 시스템을 개발·운영하며, API 연계·레거시 현대화·배포 체계 개선을 수행해 왔습니다.',
@@ -19,7 +45,33 @@ export const portfolio = {
     ]
   },
   en: {
-    navigation: { profile: 'Profile', projects: 'Projects', contact: 'Contact' },
+    navigation: { profile: 'Profile', expertise: 'Expertise', projects: 'Projects', contact: 'Contact' },
+    profileTitle: 'Profile',
+    profileText: 'I develop and operate enterprise portals and manufacturing and quality systems, modernizing legacy applications and connecting global sites and external systems.',
+    facts: [['Role', 'Backend Engineer · Application Owner'], ['Experience', 'Amkor Technology Korea · Aug 2021 - Present'], ['Focus', 'Enterprise portals · Manufacturing and quality systems · Integration']],
+    competenciesTitle: 'Core Competencies',
+    competencies: [
+      ['Application Ownership', 'Own delivery from requirements and design through development, deployment, and operations.'],
+      ['Integration Engineering', 'Connect enterprise systems and global sites using REST APIs and SOAP.'],
+      ['Secure Delivery', 'Improve authentication and security and apply CI/CD and static analysis practices.']
+    ],
+    workTitle: 'Presentations & Training',
+    work: ['React/Spring introduction · Internal developer forum (2022)', 'Python fundamentals and office automation · Internal instructor (2021)'],
+    credentialsTitle: 'Education & Credentials',
+    credentials: [
+      ['Education', "Bachelor's in Embedded Systems Software Engineering · Incheon National University"],
+      ['Training', 'MS Azure ML & AI services · Sungkyunkwan University (2026)'],
+      ['Certification', 'SQLD (2025)'],
+      ['Award', 'Safety Special Contribution Award · Amkor Technology Korea (2024)']
+    ],
+    stackTitle: 'Technical Stack',
+    stack: [
+      ['Backend', 'Java · Spring · Spring Data JPA · Python · Flask · FastAPI'],
+      ['Frontend', 'React · ExtJS'],
+      ['Data & Integration', 'MSSQL · MySQL · REST API · SOAP · MES · WMS'],
+      ['Security & Delivery', 'SAML · CodeQL · GitHub Enterprise · GitHub Actions'],
+      ['AI & Automation', 'Azure AI Foundry · OCR · Python · Copilot']
+    ],
     eyebrow: 'BACKEND ENGINEER · APPLICATION OWNER',
     role: 'I connect manufacturing and quality workflows through reliable backend systems.',
     intro: 'I develop and operate Java/Spring enterprise systems, focusing on API integration, legacy modernization, and delivery improvements.',

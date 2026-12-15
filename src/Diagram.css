@@ -3,6 +3,24 @@
   grid-template-rows: 1fr;
 }
 
+.diagram[hidden] {
+  display: none;
+}
+
+.diagram-toggle {
+  margin-top: 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--teal);
+  background: transparent;
+  color: #075e5a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.diagram-toggle:hover {
+  background: var(--mint);
+}
+
 .diagram > * {
   overflow: hidden;
 }
@@ -118,7 +136,7 @@
   background: var(--paper);
 }
 
-@media (max-width: 460px) {
+@media (max-width: 760px) {
   .diagram-domains {
     grid-template-columns: 1fr;
     gap: 13px;
