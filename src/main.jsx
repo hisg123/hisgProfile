@@ -4,5 +4,6 @@ import App from './App'
 import './App.css'
 import './Diagram.css'
 import './accessibility.css'
+import './portfolio.css'
 
 createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>)

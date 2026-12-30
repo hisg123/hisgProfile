@@ -1,0 +1,170 @@
+body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.portrait {
+  height: auto;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+}
+
+.highlights {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.highlights ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.highlights li {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+}
+
+.highlights strong {
+  color: var(--teal);
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.2;
+}
+
+.highlights span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.project-role {
+  margin: 14px 0 0;
+  font-size: 13px;
+}
+
+.project-role strong,
+.outcome strong {
+  margin-right: 10px;
+  color: #075e5a;
+}
+
+.case {
+  margin: 22px 0;
+}
+
+.case > div {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px dashed #9eb1aa;
+}
+
+.case dt {
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.case .work-list {
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+
+.company {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 20px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.company h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.company p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.company time {
+  margin-left: auto;
+}
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.timeline time {
+  padding-top: 3px;
+  color: #075e5a;
+  font-size: 13px;
+}
+
+.timeline p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.stack .tags li {
+  border-color: #7fa295;
+}
+
+@media (max-width: 760px) {
+  .highlights ul {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .company time {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+@media (max-width: 460px) {
+  .case > div,
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+@media print {
+  .diagram-toggle,
+  .hero-links {
+    display: none;
+  }
+
+  .project {
+    break-inside: avoid;
+  }
+
+  section.projects,
+  section.experience {
+    break-inside: auto;
+  }
+}

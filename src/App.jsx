@@ -1,21 +1,22 @@
 import { Fragment, useEffect, useState } from 'react'
-import { ArrowDown, ArrowRight, BrainCircuit, Database, FileCog, FileText, GitBranch, Globe2, Image, LockKeyhole, Mail, Menu, Network, Search, Server, ShieldCheck, UserRound, X } from 'lucide-react'
-import { portfolio } from './portfolioData'
+import { ArrowDown, ArrowRight, BrainCircuit, Database, FileCog, FileText, GitBranch, Github, Globe2, Image, LockKeyhole, Mail, Menu, Network, Search, Server, ShieldCheck, UserRound, X } from 'lucide-react'
+import { portfolio, stack } from './portfolioData'
 import { architectures } from './architectures'
 
 const icons = { user: UserRound, auth: LockKeyhole, server: Server, database: Database, network: Network, git: GitBranch, chart: FileCog, document: FileText, search: Search, vision: Image, ai: BrainCircuit, shield: ShieldCheck }
+const githubUrl = 'https://github.com/hisg123'
 
 function Heading({ index, title, lead }) {
   return <div className="heading"><span>{index}</span><div><h2>{title}</h2>{lead && <p>{lead}</p>}</div></div>
 }
 
-function Project({ item, number, language }) {
-  const [title, subtitle, period, tags, description, work, outcome] = item
+function Project({ item, number, language, labels }) {
+  const { title, subtitle, period, role, tags, summary, challenge, actions, result, diagram } = item
   const [diagramOpen, setDiagramOpen] = useState(false)
-  const labels = language === 'ko'
+  const diagramLabels = language === 'ko'
     ? { preview: '아키텍처 보기', close: '아키텍처 닫기', architecture: '시스템 아키텍처' }
     : { preview: 'View architecture', close: 'Close architecture', architecture: 'System architecture' }
-  const architecture = architectures[language][number - 1]
+  const architecture = architectures[language][diagram]
   const diagramId = `project-diagram-${number}`
 
   return (
@@ -23,15 +24,19 @@ function Project({ item, number, language }) {
       <span className="project-number">{String(number).padStart(2, '0')}</span>
       <div>
         <div className="project-top"><div><p>{subtitle}</p><h3>{title}</h3></div><time>{period}</time></div>
-        <p className="description">{description}</p>
+        <p className="project-role"><strong>{labels.role}</strong>{role}</p>
+        <p className="description">{summary}</p>
         <ul className="tags">{tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-        <ul className="work-list">{work.map((entry) => <li key={entry}>{entry}</li>)}</ul>
-        <p className="outcome">{outcome}</p>
+        <dl className="case">
+          <div><dt>{labels.challenge}</dt><dd>{challenge}</dd></div>
+          <div><dt>{labels.actions}</dt><dd><ul className="work-list">{actions.map((entry) => <li key={entry}>{entry}</li>)}</ul></dd></div>
+        </dl>
+        <p className="outcome"><strong>{labels.result}</strong>{result}</p>
         <button className="diagram-toggle" onClick={() => setDiagramOpen((open) => !open)} aria-expanded={diagramOpen} aria-controls={diagramId}>
-          {diagramOpen ? labels.close : labels.preview}
+          {diagramOpen ? diagramLabels.close : diagramLabels.preview}
         </button>
         <div id={diagramId} className="diagram" hidden={!diagramOpen}>
-          <div className="diagram-head"><span>{labels.architecture}</span><strong>{title}</strong></div>
+          <div className="diagram-head"><span>{diagramLabels.architecture}</span><strong>{title}</strong></div>
           <p className="diagram-note">{architecture.note}</p>
           <div className="diagram-domains">
             {architecture.domains.map(([domain, nodes], index) => (
@@ -77,7 +82,7 @@ export default function App() {
       console.warn('Unable to save language preference:', error)
     }
     document.documentElement.lang = language
-    document.title = korean ? '홍인기 | IT Application Owner' : 'Hong Inki | IT Application Owner'
+    document.title = korean ? '홍인기 | Backend Engineer' : 'Hong Inki | Backend Engineer'
     document.querySelector('meta[name="description"]').setAttribute('content', content.intro)
   }, [language, korean, content.intro])
 
@@ -109,35 +114,52 @@ export default function App() {
             <h1>Hong<br/><em>Inki.</em></h1>
             <p className="role">{content.role}</p>
             <p className="intro">{content.intro}</p>
-            <a className="discover" href="#projects">{content.navigation.projects}<ArrowDown size={18} aria-hidden="true"/></a>
+            <div className="hero-links">
+              <a className="discover" href="#projects">{content.navigation.projects}<ArrowDown size={18} aria-hidden="true"/></a>
+              <a className="discover" href={githubUrl} target="_blank" rel="noreferrer">GitHub<Github size={16} aria-hidden="true"/></a>
+              <a className="discover" href="#contact">{content.navigation.contact}<Mail size={16} aria-hidden="true"/></a>
+            </div>
           </div>
           <div className="portrait-wrap"><i aria-hidden="true"/><img className="portrait" src={`${import.meta.env.BASE_URL}profile-photo.jpg`} width="896" height="1199" alt={korean ? '홍인기 프로필 사진' : 'Portrait of Hong Inki'}/><p className="availability"><b aria-hidden="true"/>{content.availability}</p></div>
+        </section>
+        <section className="highlights" aria-label={content.highlightsTitle}>
+          <ul>{content.highlights.map(([value, label]) => <li key={label}><strong>{value}</strong><span>{label}</span></li>)}</ul>
         </section>
         <section className="profile" id="profile">
           <div><Heading index="01" title={content.profileTitle}/><p className="profile-text">{content.profileText}</p></div>
           <dl className="facts">{content.facts.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
         </section>
+        <section className="projects" id="projects">
+          <Heading index="02" title={content.projectsTitle} lead={content.projectsLead}/>
+          <div className="project-list">{content.projects.map((item, index) => <Project key={item.diagram} item={item} number={index + 1} language={language} labels={content.projectLabels}/>)}</div>
+        </section>
+        <section className="experience" id="experience">
+          <Heading index="03" title={content.experienceTitle}/>
+          <div className="company"><h3>{content.company}</h3><p>{content.position}</p><time>{content.employment}</time></div>
+          <ol className="timeline">{content.timeline.map(([year, text]) => <li key={year}><time>{year}</time><p>{text}</p></li>)}</ol>
+        </section>
         <section className="competencies" id="expertise">
-          <Heading index="02" title={content.competenciesTitle}/>
+          <Heading index="04" title={content.competenciesTitle}/>
           <div className="competency-grid">{content.competencies.map(([title, text], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
         </section>
-        <section className="projects" id="projects">
-          <Heading index="03" title={content.projectsTitle} lead={content.projectsLead}/>
-          <div className="project-list">{content.projects.map((item, index) => <Project key={index} item={item} number={index + 1} language={language}/>)}</div>
+        <section className="stack">
+          <Heading index="05" title={content.stackTitle}/>
+          <div>{stack.map(([title, items]) => <article key={title}><h3>{title}</h3><ul className="tags">{items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div>
         </section>
         <section className="details">
-          <div><Heading index="04" title={content.workTitle}/><ul className="plain-list">{content.work.map((entry) => <li key={entry}>{entry}</li>)}</ul></div>
-          <div><Heading index="05" title={content.credentialsTitle}/><dl className="credentials">{content.credentials.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl></div>
-        </section>
-        <section className="stack">
-          <Heading index="06" title={content.stackTitle}/>
-          <div>{content.stack.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
+          <div><Heading index="06" title={content.credentialsTitle}/><dl className="credentials">{content.credentials.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl></div>
+          <div><Heading index="07" title={content.workTitle}/><ul className="plain-list">{content.work.map((entry) => <li key={entry}>{entry}</li>)}</ul></div>
         </section>
       </main>
       <footer id="contact">
         <p className="footer-label">LET&apos;S BUILD WHAT LASTS.</p>
         <p className="closing">{content.closing}</p>
-        <div className="contact"><span>{content.contactLabel}</span><a href="mailto:hisg1201@naver.com"><Mail size={17} aria-hidden="true"/>hisg1201@naver.com</a><a href="tel:01056572300">010-5657-2300</a></div>
+        <div className="contact">
+          <span>{content.contactLabel}</span>
+          <a href="mailto:hisg1201@naver.com"><Mail size={17} aria-hidden="true"/>hisg1201@naver.com</a>
+          <a href="tel:01056572300">010-5657-2300</a>
+          <a href={githubUrl} target="_blank" rel="noreferrer"><Github size={17} aria-hidden="true"/>github.com/hisg123</a>
+        </div>
         <small>© {new Date().getFullYear()} Hong Inki</small>
       </footer>
     </div>
